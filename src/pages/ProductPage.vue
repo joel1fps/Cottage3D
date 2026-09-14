@@ -53,7 +53,7 @@ function addToQuote() {
       <div class="product-detail-grid">
         <div class="product-detail-media">
           <div class="product-main-image" data-cursor="FOTO">
-            <img :src="selectedImage" :alt="product.name" />
+            <img :src="selectedImage" :alt="product.name" :style="{ objectFit: product.imageFit || 'cover' }" />
           </div>
           <div v-if="productImages.length > 1" class="product-thumbnails" aria-label="Galeria do produto">
             <button
@@ -62,6 +62,7 @@ function addToQuote() {
               type="button"
               :class="{ active: selectedImage === image }"
               :aria-label="`Ver foto ${index + 1} de ${product.name}`"
+              :aria-pressed="selectedImage === image"
               @click="selectedImage = image"
             >
               <img :src="image" :alt="`${product.name} — foto ${index + 1}`" />

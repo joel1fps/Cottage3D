@@ -16,7 +16,7 @@ const props = defineProps({ product: { type: Object, required: true } })
     :transition="{ layout: { duration: 0.42, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.24 }, scale: { duration: 0.3 }, y: { duration: 0.3 } }"
   >
     <RouterLink :to="`/produto/${product.slug}`" class="product-media" data-cursor="VER">
-      <img :src="product.image" :alt="product.name" loading="lazy" />
+      <img :src="product.image" :alt="product.name" :style="{ objectFit: product.imageFit || 'cover' }" loading="lazy" />
       <span class="product-category">{{ product.category }}</span>
       <span class="media-arrow"><ArrowUpRight :size="19" /></span>
     </RouterLink>
