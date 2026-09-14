@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { products } from '../data/products'
 
 const STORAGE_KEY = 'cottage3d-quote'
 
@@ -8,7 +9,17 @@ export const useQuoteStore = defineStore('quote', () => {
 
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) items.value = JSON.parse(saved)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      if (Array.isArray(parsed)) {
+        items.value = parsed.map((item) => {
+          const product = products.find((product) => product.id === item.id)
+          // Refresh cached labels and asset URLs without changing quantities.
+          return product ? { ...item, name: product.name, slug: product.slug, image: product.image } : item
+        })
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items.value))
+      }
+    }
   } catch {
     items.value = []
   }

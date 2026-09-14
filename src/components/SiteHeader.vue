@@ -1,37 +1,58 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { Search, ShoppingBag, ChevronDown, ArrowRight, ArrowUpRight } from '@lucide/vue'
-import { AnimatePresence, LayoutGroup, motion } from 'motion-v'
+import { Menu, X, Search, ShoppingBag, ChevronDown, ArrowRight } from '@lucide/vue'
+import { AnimatePresence, motion } from 'motion-v'
 import logo from '../assets/cottage3d-logo.png'
 import { useQuoteStore } from '../stores/quote'
 import AnimatedNumber from './AnimatedNumber.vue'
 import { products } from '../data/products'
 
 const open = ref(false)
+const menuButton = ref(null)
+const mobileNav = ref(null)
+function handleEscape(event) {
+  if (event.key === 'Escape' && open.value) {
+    open.value = false
+    menuButton.value?.focus()
+  }
+}
+function handleOutside(event) {
+  if (open.value && !event.target.closest('.site-header')) open.value = false
+}
+function handleResize() { if (window.innerWidth > 980) closeMenus() }
+onMounted(() => {
+  document.addEventListener('keydown', handleEscape)
+  document.addEventListener('pointerdown', handleOutside)
+  window.addEventListener('resize', handleResize)
+})
+onBeforeUnmount(() => {
+  window.clearTimeout(closeTimer)
+  document.removeEventListener('keydown', handleEscape)
+  document.removeEventListener('pointerdown', handleOutside)
+  window.removeEventListener('resize', handleResize)
+})
+watch(open, async (value) => {
+  if (value) {
+    megaOpen.value = false
+    await nextTick()
+    mobileNav.value?.querySelector('a')?.focus({ preventScroll: true })
+  }
+})
 const megaOpen = ref(false)
 let closeTimer
 
 const route = useRoute()
 const quote = useQuoteStore()
+watch(() => route.fullPath, closeMenus)
 
 const links = [
   ['Personalizados', '/personalizados'],
   ['Sobre', '/sobre'],
   ['Contato', '/contato'],
 ]
-const mobileLinks = [
-  ['Cottage 3D', '/'],
-  ['Catálogo', '/catalogo'],
-  ...links,
-  ['Orçamento', '/orcamento'],
-]
 
 const featured = products.find((product) => product.id === 'charizard')
-const activeMobilePath = computed(() => {
-  if (route.path.startsWith('/produto/')) return '/catalogo'
-  return mobileLinks.find(([, href]) => href !== '/' && route.path.startsWith(href))?.[1] || '/'
-})
 
 function openMega() {
   window.clearTimeout(closeTimer)
@@ -48,22 +69,6 @@ function closeMenus() {
   open.value = false
   megaOpen.value = false
 }
-
-function selectMobileLink() {
-  // Give the shared layout highlight a brief moment to glide to the selected tab
-  // before the compact mobile sheet closes.
-  window.setTimeout(() => {
-    open.value = false
-  }, 170)
-}
-
-watch(open, (isOpen) => {
-  document.documentElement.classList.toggle('mobile-menu-open', isOpen)
-})
-
-onBeforeUnmount(() => {
-  document.documentElement.classList.remove('mobile-menu-open')
-})
 </script>
 
 <template>
@@ -78,7 +83,7 @@ onBeforeUnmount(() => {
         <div class="catalog-nav-trigger" @mouseenter="openMega" @mouseleave="scheduleCloseMega">
           <RouterLink
             to="/catalogo"
-            :class="{ active: route.path.startsWith('/catalogo') || route.path.startsWith('/produto/') }"
+            :class="{ active: route.path.startsWith('/catalogo') }"
             @focus="openMega"
             @click="megaOpen = false"
           >
@@ -101,15 +106,14 @@ onBeforeUnmount(() => {
         <RouterLink to="/catalogo" class="icon-button desktop-only" aria-label="Buscar no catálogo" @mouseenter="megaOpen = false">
           <Search :size="18" />
         </RouterLink>
-        <RouterLink to="/orcamento" class="quote-button" data-basket-target aria-label="Abrir orçamento" @mouseenter="megaOpen = false">
+        <RouterLink to="/orcamento" class="quote-button" aria-label="Abrir orçamento" @mouseenter="megaOpen = false">
           <ShoppingBag :size="18" />
           <span class="desktop-only">Orçamento</span>
           <span v-if="quote.totalItems" class="quote-count"><AnimatedNumber :value="quote.totalItems" /></span>
         </RouterLink>
-        <button class="menu-button smooth-menu-button" type="button" :aria-expanded="open" aria-label="Abrir menu" @click="open = !open">
-          <span :class="['hamburger-lines', { open }]" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
+        <button ref="menuButton" class="menu-button" type="button" :aria-expanded="open" :aria-label="open ? 'Fechar menu' : 'Abrir menu'" aria-controls="mobile-navigation" @click="open = !open">
+          <X v-if="open" :size="24" />
+          <Menu v-else :size="24" />
         </button>
       </div>
     </div>
@@ -148,7 +152,7 @@ onBeforeUnmount(() => {
             <RouterLink to="/contato" @click="closeMenus">Falar com a Cottage 3D <span>→</span></RouterLink>
           </div>
 
-          <RouterLink :to="`/produto/${featured.slug}`" class="mega-featured" data-cursor-target @click="closeMenus">
+          <RouterLink :to="`/produto/${featured.slug}`" class="mega-featured" @click="closeMenus">
             <img :src="featured.image" :alt="featured.name" />
             <div>
               <span>EM DESTAQUE</span>
@@ -159,59 +163,16 @@ onBeforeUnmount(() => {
       </motion.div>
     </AnimatePresence>
 
-    <AnimatePresence>
-      <motion.div
-        v-if="open"
-        key="mobile-menu"
-        class="mobile-nav-wrap smooth-mobile-menu"
-        :initial="{ opacity: 0 }"
-        :animate="{ opacity: 1 }"
-        :exit="{ opacity: 0 }"
-        :transition="{ duration: 0.22 }"
-        @click.self="open = false"
-      >
-        <motion.div
-          class="mobile-menu-panel"
-          :initial="{ opacity: 0, y: -18, scale: 0.985 }"
-          :animate="{ opacity: 1, y: 0, scale: 1 }"
-          :exit="{ opacity: 0, y: -12, scale: 0.99 }"
-          :transition="{ type: 'spring', stiffness: 360, damping: 34, mass: 0.78 }"
-        >
-          <div class="mobile-menu-meta">
-            <span>NAVEGAÇÃO</span>
-            <span>{{ mobileLinks.find(([, href]) => href === activeMobilePath)?.[0] || 'Cottage 3D' }}</span>
-          </div>
-
-          <LayoutGroup id="mobile-smooth-tabs">
-            <nav class="mobile-nav mobile-smooth-tabs" aria-label="Menu móvel">
-              <RouterLink
-                v-for="([label, href], index) in mobileLinks"
-                :key="href"
-                :to="href"
-                :class="['mobile-tab-link', { active: activeMobilePath === href, 'is-quote': href === '/orcamento' }]"
-                @click="selectMobileLink"
-              >
-                <motion.span
-                  v-if="activeMobilePath === href"
-                  layoutId="mobile-active-tab"
-                  class="mobile-tab-active"
-                  :transition="{ type: 'spring', stiffness: 430, damping: 35, mass: 0.7 }"
-                />
-                <span class="mobile-tab-label">
-                  <small>0{{ index + 1 }}</small>
-                  <strong>{{ label }}</strong>
-                </span>
-                <ArrowUpRight class="mobile-tab-arrow" :size="17" :stroke-width="1.7" />
-              </RouterLink>
-            </nav>
-          </LayoutGroup>
-
-          <div class="mobile-menu-foot">
-            <span>COTTAGE 3D</span>
-            <span>IMPRESSÃO • PERSONALIZAÇÃO</span>
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+    <transition name="menu-fade">
+      <div v-if="open" id="mobile-navigation" class="mobile-nav-wrap">
+        <nav ref="mobileNav" class="container mobile-nav" aria-label="Menu móvel">
+          <RouterLink to="/catalogo" @click="open = false">Catálogo</RouterLink>
+          <RouterLink v-for="([label, href]) in links" :key="href" :to="href" @click="open = false">
+            {{ label }}
+          </RouterLink>
+          <RouterLink to="/orcamento" @click="open = false">Orçamento</RouterLink>
+        </nav>
+      </div>
+    </transition>
   </header>
 </template>

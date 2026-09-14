@@ -9,8 +9,11 @@ async function bootstrap() {
       import('./router/index.js'),
     ])
 
-    createApp(App).use(createPinia()).use(router).mount('#app')
+    const app = createApp(App).use(createPinia()).use(router)
+    await router.isReady()
+    app.mount('#app')
   } catch (error) {
+    document.querySelector('#boot-cover')?.remove()
     console.error('[Cottage 3D] Falha ao iniciar o site:', error)
 
     const app = document.querySelector('#app')

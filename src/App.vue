@@ -1,19 +1,19 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { RouterView, useRoute } from 'vue-router'
+import { ref } from 'vue'
+import { RouterView } from 'vue-router'
 import SiteHeader from './components/SiteHeader.vue'
+import ScrollRevealSection from './components/ScrollRevealSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import QuoteDock from './components/QuoteDock.vue'
 import LoadingOverlay from './components/LoadingOverlay.vue'
 import FloatingCursor from './components/FloatingCursor.vue'
 
 const loading = ref(true)
-const route = useRoute()
-const isHome = computed(() => route.name === 'home')
+
 </script>
 
 <template>
-  <div :class="['site-shell', { 'home-footer-reveal': isHome }]">
+  <div class="site-shell">
     <LoadingOverlay v-if="loading" @done="loading = false" />
     <FloatingCursor />
     <SiteHeader />
@@ -26,7 +26,7 @@ const isHome = computed(() => route.name === 'home')
         </Transition>
       </RouterView>
     </main>
-    <SiteFooter />
+    <ScrollRevealSection><SiteFooter /></ScrollRevealSection>
     <QuoteDock />
   </div>
 </template>

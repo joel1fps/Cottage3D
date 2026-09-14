@@ -11,7 +11,7 @@ const copied = ref(false)
 
 const message = computed(() => {
   const lines = [
-    'Olá, Cottage 3D! 👋',
+    'Olá, Cottage 3D!',
     'Quero solicitar um orçamento para os itens abaixo:',
     '',
     '*PEDIDO*',

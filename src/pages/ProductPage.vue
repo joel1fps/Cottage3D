@@ -7,7 +7,6 @@ import AnimatedNumber from '../components/AnimatedNumber.vue'
 import { products } from '../data/products'
 import { useQuoteStore } from '../stores/quote'
 import { getWhatsAppUrl } from '../utils/whatsapp'
-import { flyProductToBasket } from '../utils/basketAnimation'
 
 const route = useRoute()
 const router = useRouter()
@@ -41,11 +40,9 @@ watch(product, (value) => {
   document.title = `${value.name} | Cottage 3D`
 }, { immediate: true })
 
-function addToQuote(event) {
+function addToQuote() {
   if (!product.value) return
-  const image = event.currentTarget.closest('.product-detail-grid')?.querySelector('.product-main-image img')
   quote.add(product.value, quantity.value)
-  requestAnimationFrame(() => flyProductToBasket(image))
 }
 </script>
 
@@ -55,7 +52,7 @@ function addToQuote(event) {
       <RouterLink to="/catalogo" class="back-link"><ArrowLeft :size="17" /> Voltar ao catálogo</RouterLink>
       <div class="product-detail-grid">
         <div class="product-detail-media">
-          <div class="product-main-image" data-cursor-target>
+          <div class="product-main-image" data-cursor="FOTO">
             <img :src="selectedImage" :alt="product.name" />
           </div>
           <div v-if="productImages.length > 1" class="product-thumbnails" aria-label="Galeria do produto">

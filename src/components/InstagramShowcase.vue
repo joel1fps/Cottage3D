@@ -22,7 +22,6 @@ onMounted(() => {
     target="_blank"
     rel="noreferrer"
     aria-label="Abrir Instagram da Cottage 3D"
-    data-cursor-target
     :whileHover="{ y: -5 }"
     :whilePress="{ scale: 0.99 }"
     :transition="{ type: 'spring', stiffness: 320, damping: 26 }"
