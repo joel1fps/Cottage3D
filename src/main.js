@@ -1,6 +1,10 @@
 import { createApp } from 'vue'
 import './styles/main.css'
 
+// Na home, já começa a baixar a página inicial junto com o app,
+// em vez de esperar o roteador pedir por ela (economiza uma ida e volta).
+if (window.location.pathname === '/') import('./pages/HomePage.vue').catch(() => {})
+
 async function bootstrap() {
   try {
     const [{ createPinia }, { default: App }, { default: router }] = await Promise.all([

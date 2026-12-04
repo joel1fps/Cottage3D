@@ -10,7 +10,7 @@ import InstagramShowcase from '../components/InstagramShowcase.vue'
 import MagneticFilings from '../components/MagneticFilings.vue'
 import LoopTypewriter from '../components/LoopTypewriter.vue'
 import { products } from '../data/products'
-import logo from '../assets/cottage3d-logo.png'
+import logo from '../assets/cottage3d-logo.webp'
 
 const featured = computed(() => products.filter((product) => product.featured).slice(0, 4))
 const heroProducts = [
@@ -74,7 +74,7 @@ const heroProducts = [
           :transition="{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }"
         >
           <div class="hero-card hero-card-main">
-            <img :src="heroProducts[0].image" :alt="heroProducts[0].name" />
+            <img :src="heroProducts[0].image" :alt="heroProducts[0].name" width="710" height="925" fetchpriority="high" />
             <div class="hero-card-label">
               <span>COLECIONÁVEL</span>
               <strong>{{ heroProducts[0].name }}</strong>
@@ -143,7 +143,7 @@ const heroProducts = [
         <RevealOnScroll className="experience-visual-reveal" :distance="34">
           <div class="experience-visual">
             <div class="olive-panel">
-              <img :src="products.find((product) => product.id === 'zoro').image" alt="Zoro — One Piece" />
+              <img :src="products.find((product) => product.id === 'zoro').image" alt="Zoro — One Piece" loading="lazy" decoding="async" />
             </div>
             <div class="visual-tag"><Sparkles :size="16" /> PRODUÇÃO EM 3D</div>
           </div>

@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { ArrowUpRight } from '@lucide/vue'
 import { motion } from 'motion-v'
 import InstagramIcon from './InstagramIcon.vue'
-import logo from '../assets/cottage3d-logo.png'
+import logo from '../assets/cottage3d-logo.webp'
 import { siteConfig } from '../config/site'
 
 const loading = ref(true)
@@ -50,7 +50,7 @@ onMounted(() => {
       <div class="instagram-profile-body">
         <div class="instagram-profile-top">
           <div class="instagram-avatar">
-            <img :src="logo" alt="Cottage 3D" />
+            <img :src="logo" alt="Cottage 3D" loading="lazy" decoding="async" />
           </div>
           <span class="instagram-open"><ArrowUpRight :size="18" /></span>
         </div>

@@ -1,6 +1,6 @@
 <script setup>
 import { Box, Layers3, Sparkles } from '@lucide/vue'
-import logo from '../assets/cottage3d-logo.png'
+import logo from '../assets/cottage3d-logo.webp'
 </script>
 
 <template>

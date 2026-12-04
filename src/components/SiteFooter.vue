@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { motion } from 'motion-v'
-import logo from '../assets/cottage3d-logo.png'
+import logo from '../assets/cottage3d-logo.webp'
 import { ArrowUpRight } from '@lucide/vue'
 import Instagram from './InstagramIcon.vue'
 import WhatsAppIcon from './WhatsAppIcon.vue'
@@ -21,7 +21,7 @@ const whatsappUrl = getWhatsAppUrl('Olá, Cottage 3D! 👋 Vim pelo site e gosta
   >
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img :src="logo" alt="Cottage 3D" />
+        <img :src="logo" alt="Cottage 3D" loading="lazy" decoding="async" />
         <div>
           <strong>COTTAGE 3D</strong>
           <p>Do digital para o real.</p>
