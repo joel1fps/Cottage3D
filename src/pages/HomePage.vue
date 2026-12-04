@@ -9,10 +9,11 @@ import RevealOnScroll from '../components/RevealOnScroll.vue'
 import InstagramShowcase from '../components/InstagramShowcase.vue'
 import MagneticFilings from '../components/MagneticFilings.vue'
 import LoopTypewriter from '../components/LoopTypewriter.vue'
-import { products } from '../data/products'
+import { products, productsNewestFirst } from '../data/products'
 import logo from '../assets/cottage3d-logo.webp'
 
-const featured = computed(() => products.filter((product) => product.featured).slice(0, 4))
+// Novidades: os 6 produtos mais recentes do catálogo (o último adicionado vem primeiro).
+const featured = computed(() => productsNewestFirst.slice(0, 6))
 const heroProducts = [
   products.find((product) => product.id === 'charizard'),
   products.find((product) => product.id === 'homem-aranha'),
@@ -120,9 +121,9 @@ const heroProducts = [
         <RevealOnScroll>
           <SectionHeading
             index="02"
-            eyebrow="Seleção Cottage 3D"
+            eyebrow="Novidades"
             title="Peças que já saíram da tela."
-            text="Produtos reais da Cottage 3D. Valores, tamanhos e disponibilidade são definidos no orçamento."
+            text="Os lançamentos mais recentes da Cottage 3D aparecem primeiro. Valores, tamanhos e disponibilidade são definidos no orçamento."
           />
         </RevealOnScroll>
         <RevealOnScroll :delay="0.08" :amount="0.08">

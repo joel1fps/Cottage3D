@@ -6,7 +6,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'motion-v'
 import ProductCard from '../components/ProductCard.vue'
 import RevealOnScroll from '../components/RevealOnScroll.vue'
 import AnimatedNumber from '../components/AnimatedNumber.vue'
-import { categories, products } from '../data/products'
+import { categories, productsNewestFirst } from '../data/products'
 
 const route = useRoute()
 const router = useRouter()
@@ -30,7 +30,7 @@ function selectCategory(category) {
 
 const filteredProducts = computed(() => {
   const term = search.value.trim().toLocaleLowerCase('pt-BR')
-  return products.filter((product) => {
+  return productsNewestFirst.filter((product) => {
     const matchesCategory = activeCategory.value === 'Todos' || product.category === activeCategory.value
     const matchesSearch = !term || `${product.name} ${product.category}`.toLocaleLowerCase('pt-BR').includes(term)
     return matchesCategory && matchesSearch

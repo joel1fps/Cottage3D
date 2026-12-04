@@ -6,6 +6,8 @@ Site em Vue 3 + JavaScript para a Cottage 3D. Versão atual: **1.0.12** (ver `VE
 
 - **Aba do navegador:** mostra só `Cottage 3D`, em todas as páginas. Não acrescentar nome de página nem slogan. O texto vem de `siteConfig.name` (`src/config/site.js`), aplicado em `src/router/index.js`.
 - **Sem preço no site:** todo produto exibe "Sob consulta". Preço aparece só nas artes do Instagram.
+- **Ordem dos produtos:** produto novo entra sempre no **fim** da lista em `src/data/products.js`. O site mostra a lista ao contrário, então o mais novo aparece primeiro no catálogo e nas "Novidades" da home (6 mais recentes).
+- **Mouse:** a setinha normal do mouse fica sempre visível; o círculo "ABRIR" só acompanha por cima.
 - **WhatsApp:** +55 86 9 9926-7424, definido em `src/config/site.js`.
 - **Página de erro:** `src/pages/NotFoundPage.vue` (dentro do site) e `public/404.html` (servida pela Vercel com status 404). Rota nova no `src/router/index.js` também precisa entrar nos `rewrites` do `vercel.json`.
 

@@ -911,9 +911,6 @@ img { display: block; max-width: 100%; }
 .product-thumbnails button.active { opacity: 1; border-color: var(--olive); }
 .product-thumbnails img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
 
-@media (pointer: fine) {
-  [data-cursor] { cursor: none !important; }
-}
 
 @media (max-width: 640px) {
   .loading-overlay-content > img { width: 58px; height: 58px; }
@@ -988,10 +985,7 @@ body.is-loading { overflow: hidden; }
 }
 @keyframes statementCaret { 50% { opacity: 0; } }
 
-/* Floating Target — active over the whole desktop experience, not only tagged elements. */
-html.floating-cursor-enabled,
-html.floating-cursor-enabled body,
-html.floating-cursor-enabled body * { cursor: none !important; }
+/* Floating Target — acompanha o mouse no computador. A setinha normal do mouse continua visível. */
 
 .floating-cursor {
   left: -45px;
@@ -1094,7 +1088,6 @@ html.floating-cursor-enabled body * { cursor: none !important; }
   .mobile-nav a:focus-visible, .menu-button:focus-visible { outline: 2px solid var(--olive); outline-offset: -2px; }
   .menu-button { min-width: 44px; min-height: 44px; }
   .floating-cursor { display: none !important; }
-  html.floating-cursor-enabled body * { cursor: revert !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal.is-measured { height: auto; clip-path: none; }

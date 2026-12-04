@@ -58,6 +58,9 @@ import portaOculos2 from '../assets/products/porta-oculos-2.webp'
 import suporteGpu1 from '../assets/products/suporte-gpu-1.webp'
 import suporteGpu2 from '../assets/products/suporte-gpu-2.webp'
 
+// ORDEM DE CHEGADA: produto novo entra sempre no FIM desta lista.
+// O site mostra a lista de trás para frente (productsNewestFirst),
+// então o último produto adicionado aparece primeiro na home e no catálogo.
 export const products = [
   {
     "id": "sao-miguel-arcanjo",
@@ -410,92 +413,6 @@ export const products = [
     featured: false,
   },
   {
-    id: 'mini-jesus',
-    slug: 'mini-jesus',
-    name: 'Mini Jesus',
-    category: 'Religiosos',
-    image: miniJesus,
-    imageFit: 'contain',
-    eyebrow: 'Religiosos',
-    priceLabel: 'Sob consulta',
-    description:
-      'Miniatura de Jesus em impressão 3D, entregue em embalagem individual para presentear e levar sempre com você. Consulte quantidade para lembrancinhas e disponibilidade.',
-    details: ['Impressão 3D', 'Embalagem individual', 'Quantidade sob consulta'],
-    featured: false,
-  },
-  {
-    id: 'presepio-com-arco',
-    slug: 'presepio-com-arco',
-    name: 'Presépio com arco',
-    category: 'Natal',
-    image: presepioArco,
-    imageFit: 'contain',
-    eyebrow: 'Natal',
-    priceLabel: 'Sob consulta',
-    description:
-      'Presépio em impressão 3D com arco texturizado e estrela, reunindo a Sagrada Família, os reis magos e os animais. Consulte cores, tamanho e disponibilidade.',
-    details: ['Impressão 3D', 'Acabamento bege', 'Tamanho sob consulta'],
-    featured: false,
-  },
-  {
-    id: 'bandeja-arvores-de-natal',
-    slug: 'bandeja-arvores-de-natal',
-    name: 'Bandejas árvore de Natal',
-    category: 'Natal',
-    image: bandejaArvores,
-    imageFit: 'contain',
-    eyebrow: 'Natal',
-    priceLabel: 'Sob consulta',
-    description:
-      'Bandejas em formato de árvore de Natal, nas cores vermelho e verde, para decorar a mesa e organizar enfeites e pequenos objetos. Consulte cores e quantidade.',
-    details: ['Impressão 3D', 'Vermelho e verde', 'Quantidade sob consulta'],
-    featured: false,
-  },
-  {
-    id: 'sagrada-familia-natal',
-    slug: 'sagrada-familia-natal',
-    name: 'Sagrada Família de Natal',
-    category: 'Natal',
-    image: sagradaFamilia1,
-    images: [sagradaFamilia1, sagradaFamilia2],
-    imageFit: 'contain',
-    eyebrow: 'Natal',
-    priceLabel: 'Sob consulta',
-    description:
-      'Sagrada Família em impressão 3D sobre bandeja decorativa, combinada com árvore de Natal ou com o letreiro Feliz Natal. Consulte combinações, cores e disponibilidade.',
-    details: ['Galeria com 2 combinações', 'Impressão 3D', 'Cores sob consulta'],
-    featured: false,
-  },
-  {
-    id: 'feliz-natal-decorativo',
-    slug: 'feliz-natal-decorativo',
-    name: 'Feliz Natal decorativo',
-    category: 'Natal',
-    image: felizNatal1,
-    images: [felizNatal1, felizNatal2, felizNatal3],
-    imageFit: 'contain',
-    eyebrow: 'Natal',
-    priceLabel: 'Sob consulta',
-    description:
-      'Letreiro Feliz Natal com floco de neve sobre bandeja decorativa, combinado com árvore, Papai Noel ou boneco de neve. Consulte combinações, cores e disponibilidade.',
-    details: ['Galeria com 3 combinações', 'Impressão 3D', 'Cores sob consulta'],
-    featured: false,
-  },
-  {
-    id: 'trio-natalino',
-    slug: 'trio-natalino',
-    name: 'Trio natalino',
-    category: 'Natal',
-    image: trioNatal,
-    imageFit: 'contain',
-    eyebrow: 'Natal',
-    priceLabel: 'Sob consulta',
-    description:
-      'Boneco de neve, árvore de Natal e Papai Noel em impressão 3D, reunidos em uma bandeja decorativa. Consulte cores e disponibilidade.',
-    details: ['Impressão 3D', 'Bandeja decorativa', 'Disponibilidade sob consulta'],
-    featured: false,
-  },
-  {
     id: 'porta-joia',
     slug: 'porta-joia',
     name: 'Porta-joia',
@@ -568,6 +485,96 @@ export const products = [
     details: ['Para placa de vídeo', 'Verde ou vermelho', 'Disponibilidade sob consulta'],
     featured: false,
   },
+  {
+    id: 'mini-jesus',
+    slug: 'mini-jesus',
+    name: 'Mini Jesus',
+    category: 'Religiosos',
+    image: miniJesus,
+    imageFit: 'contain',
+    eyebrow: 'Religiosos',
+    priceLabel: 'Sob consulta',
+    description:
+      'Miniatura de Jesus em impressão 3D, entregue em embalagem individual para presentear e levar sempre com você. Consulte quantidade para lembrancinhas e disponibilidade.',
+    details: ['Impressão 3D', 'Embalagem individual', 'Quantidade sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'bandeja-arvores-de-natal',
+    slug: 'bandeja-arvores-de-natal',
+    name: 'Bandejas árvore de Natal',
+    category: 'Natal',
+    image: bandejaArvores,
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Bandejas em formato de árvore de Natal, nas cores vermelho e verde, para decorar a mesa e organizar enfeites e pequenos objetos. Consulte cores e quantidade.',
+    details: ['Impressão 3D', 'Vermelho e verde', 'Quantidade sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'sagrada-familia-natal',
+    slug: 'sagrada-familia-natal',
+    name: 'Sagrada Família de Natal',
+    category: 'Natal',
+    image: sagradaFamilia1,
+    images: [sagradaFamilia1, sagradaFamilia2],
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Sagrada Família em impressão 3D sobre bandeja decorativa, combinada com árvore de Natal ou com o letreiro Feliz Natal. Consulte combinações, cores e disponibilidade.',
+    details: ['Galeria com 2 combinações', 'Impressão 3D', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'feliz-natal-decorativo',
+    slug: 'feliz-natal-decorativo',
+    name: 'Feliz Natal decorativo',
+    category: 'Natal',
+    image: felizNatal1,
+    images: [felizNatal1, felizNatal2, felizNatal3],
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Letreiro Feliz Natal com floco de neve sobre bandeja decorativa, combinado com árvore, Papai Noel ou boneco de neve. Consulte combinações, cores e disponibilidade.',
+    details: ['Galeria com 3 combinações', 'Impressão 3D', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'trio-natalino',
+    slug: 'trio-natalino',
+    name: 'Trio natalino',
+    category: 'Natal',
+    image: trioNatal,
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Boneco de neve, árvore de Natal e Papai Noel em impressão 3D, reunidos em uma bandeja decorativa. Consulte cores e disponibilidade.',
+    details: ['Impressão 3D', 'Bandeja decorativa', 'Disponibilidade sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'presepio-com-arco',
+    slug: 'presepio-com-arco',
+    name: 'Presépio com arco',
+    category: 'Natal',
+    image: presepioArco,
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Presépio em impressão 3D com arco texturizado e estrela, reunindo a Sagrada Família, os reis magos e os animais. Consulte cores, tamanho e disponibilidade.',
+    details: ['Impressão 3D', 'Acabamento bege', 'Tamanho sob consulta'],
+    featured: false,
+  },
 ]
 
-export const categories = ['Todos', ...new Set(products.map((product) => product.category))]
+// Mais novos primeiro: usado na home e no catálogo.
+export const productsNewestFirst = [...products].reverse()
+
+// As categorias seguem a mesma ordem: a que recebeu produto mais recente vem primeiro.
+export const categories = ['Todos', ...new Set(productsNewestFirst.map((product) => product.category))]
