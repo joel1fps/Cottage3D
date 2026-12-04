@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { coverWithPixels, revealPixelCurtain } from '../utils/pixelCurtain'
+import { siteConfig } from '../config/site'
 
 const HomePage = () => import('../pages/HomePage.vue')
 const CatalogPage = () => import('../pages/CatalogPage.vue')
@@ -47,17 +48,9 @@ router.beforeEach(async (to, from) => {
   }
 })
 
-router.afterEach((to) => {
-  const names = {
-    home: 'Cottage 3D | Impressões 3D',
-    catalog: 'Catálogo | Cottage 3D',
-    custom: 'Personalizados | Cottage 3D',
-    about: 'Sobre | Cottage 3D',
-    contact: 'Contato | Cottage 3D',
-    quote: 'Orçamento | Cottage 3D',
-    'not-found': 'Página não encontrada | Cottage 3D',
-  }
-  document.title = names[to.name] ?? 'Cottage 3D | Impressões 3D'
+router.afterEach(() => {
+  // A aba do navegador mostra só o nome da marca, em todas as páginas.
+  document.title = siteConfig.name
 
   requestAnimationFrame(() => {
     revealPixelCurtain()

@@ -33,6 +33,30 @@ import sonic2 from '../assets/products/sonic-2.webp'
 import sonic3 from '../assets/products/sonic-3.webp'
 import colete from '../assets/products/chaveiro-colete-refletivo.webp'
 import direito from '../assets/products/chaveiro-direito.webp'
+import miniJesus from '../assets/products/natal-mini-jesus.webp'
+import presepioArco from '../assets/products/natal-presepio-arco.webp'
+import bandejaArvores from '../assets/products/natal-bandeja-arvores.webp'
+import sagradaFamilia1 from '../assets/products/natal-sagrada-familia-arvore.webp'
+import sagradaFamilia2 from '../assets/products/natal-sagrada-familia-feliz-natal.webp'
+import felizNatal1 from '../assets/products/natal-feliz-natal-arvore.webp'
+import felizNatal2 from '../assets/products/natal-feliz-natal-noel.webp'
+import felizNatal3 from '../assets/products/natal-feliz-natal-noel-boneco.webp'
+import trioNatal from '../assets/products/natal-trio-noel-neve-arvore.webp'
+import portaJoia1 from '../assets/products/porta-joia-1.webp'
+import portaJoia2 from '../assets/products/porta-joia-2.webp'
+import portaJoia3 from '../assets/products/porta-joia-3.webp'
+import suporteCelular1 from '../assets/products/suporte-celular-1.webp'
+import suporteCelular2 from '../assets/products/suporte-celular-2.webp'
+import suporteCelular3 from '../assets/products/suporte-celular-3.webp'
+import suporteCelular4 from '../assets/products/suporte-celular-4.webp'
+import dispenser1 from '../assets/products/dispenser-algodao-1.webp'
+import dispenser2 from '../assets/products/dispenser-algodao-2.webp'
+import dispenser3 from '../assets/products/dispenser-algodao-3.webp'
+import dispenser4 from '../assets/products/dispenser-algodao-4.webp'
+import portaOculos1 from '../assets/products/porta-oculos-1.webp'
+import portaOculos2 from '../assets/products/porta-oculos-2.webp'
+import suporteGpu1 from '../assets/products/suporte-gpu-1.webp'
+import suporteGpu2 from '../assets/products/suporte-gpu-2.webp'
 
 export const products = [
   {
@@ -383,6 +407,165 @@ export const products = [
     description:
       'Chaveiro em impressão 3D com composição temática de Direito e símbolo da balança. Consulte cores, quantidade e disponibilidade.',
     details: ['Chaveiro temático', 'Impressão 3D', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'mini-jesus',
+    slug: 'mini-jesus',
+    name: 'Mini Jesus',
+    category: 'Religiosos',
+    image: miniJesus,
+    imageFit: 'contain',
+    eyebrow: 'Religiosos',
+    priceLabel: 'Sob consulta',
+    description:
+      'Miniatura de Jesus em impressão 3D, entregue em embalagem individual para presentear e levar sempre com você. Consulte quantidade para lembrancinhas e disponibilidade.',
+    details: ['Impressão 3D', 'Embalagem individual', 'Quantidade sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'presepio-com-arco',
+    slug: 'presepio-com-arco',
+    name: 'Presépio com arco',
+    category: 'Natal',
+    image: presepioArco,
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Presépio em impressão 3D com arco texturizado e estrela, reunindo a Sagrada Família, os reis magos e os animais. Consulte cores, tamanho e disponibilidade.',
+    details: ['Impressão 3D', 'Acabamento bege', 'Tamanho sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'bandeja-arvores-de-natal',
+    slug: 'bandeja-arvores-de-natal',
+    name: 'Bandejas árvore de Natal',
+    category: 'Natal',
+    image: bandejaArvores,
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Bandejas em formato de árvore de Natal, nas cores vermelho e verde, para decorar a mesa e organizar enfeites e pequenos objetos. Consulte cores e quantidade.',
+    details: ['Impressão 3D', 'Vermelho e verde', 'Quantidade sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'sagrada-familia-natal',
+    slug: 'sagrada-familia-natal',
+    name: 'Sagrada Família de Natal',
+    category: 'Natal',
+    image: sagradaFamilia1,
+    images: [sagradaFamilia1, sagradaFamilia2],
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Sagrada Família em impressão 3D sobre bandeja decorativa, combinada com árvore de Natal ou com o letreiro Feliz Natal. Consulte combinações, cores e disponibilidade.',
+    details: ['Galeria com 2 combinações', 'Impressão 3D', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'feliz-natal-decorativo',
+    slug: 'feliz-natal-decorativo',
+    name: 'Feliz Natal decorativo',
+    category: 'Natal',
+    image: felizNatal1,
+    images: [felizNatal1, felizNatal2, felizNatal3],
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Letreiro Feliz Natal com floco de neve sobre bandeja decorativa, combinado com árvore, Papai Noel ou boneco de neve. Consulte combinações, cores e disponibilidade.',
+    details: ['Galeria com 3 combinações', 'Impressão 3D', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'trio-natalino',
+    slug: 'trio-natalino',
+    name: 'Trio natalino',
+    category: 'Natal',
+    image: trioNatal,
+    imageFit: 'contain',
+    eyebrow: 'Natal',
+    priceLabel: 'Sob consulta',
+    description:
+      'Boneco de neve, árvore de Natal e Papai Noel em impressão 3D, reunidos em uma bandeja decorativa. Consulte cores e disponibilidade.',
+    details: ['Impressão 3D', 'Bandeja decorativa', 'Disponibilidade sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'porta-joia',
+    slug: 'porta-joia',
+    name: 'Porta-joia',
+    category: 'Decoração',
+    image: portaJoia1,
+    images: [portaJoia1, portaJoia2, portaJoia3],
+    eyebrow: 'Decoração',
+    priceLabel: 'Sob consulta',
+    description:
+      'Bandeja decorativa em impressão 3D com borda canelada, para guardar anéis, brincos, relógio e chaves na penteadeira, no criado-mudo ou na entrada de casa. Consulte cores e disponibilidade.',
+    details: ['Impressão 3D', 'Borda canelada', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'suporte-celular-chaveiro',
+    slug: 'suporte-celular-chaveiro',
+    name: 'Chaveiro suporte de celular',
+    category: 'Chaveiros',
+    image: suporteCelular1,
+    images: [suporteCelular1, suporteCelular2, suporteCelular3, suporteCelular4],
+    imageFit: 'contain',
+    eyebrow: 'Chaveiro 3 em 1',
+    priceLabel: 'Sob consulta',
+    description:
+      'Suporte de celular dobrável em impressão 3D que fica no chaveiro e ainda funciona como abridor de lata. Apoia o celular na mesa para vídeos e chamadas. Consulte cores e quantidade.',
+    details: ['Suporte, chaveiro e abridor de lata', 'Dobrável', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'dispenser-algodao',
+    slug: 'dispenser-algodao',
+    name: 'Dispenser de algodão',
+    category: 'Decoração',
+    image: dispenser1,
+    images: [dispenser1, dispenser2, dispenser3, dispenser4],
+    imageFit: 'contain',
+    eyebrow: 'Organização',
+    priceLabel: 'Sob consulta',
+    description:
+      'Porta-algodão em impressão 3D com tampa e textura canelada, no estilo japandi, para deixar a bancada do banheiro organizada. Consulte cores e disponibilidade.',
+    details: ['Impressão 3D', 'Com tampa', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'porta-oculos-carro',
+    slug: 'porta-oculos-carro',
+    name: 'Porta-óculos para carro',
+    category: 'Utilidades',
+    image: portaOculos1,
+    images: [portaOculos1, portaOculos2],
+    imageFit: 'contain',
+    eyebrow: 'Para o carro',
+    priceLabel: 'Sob consulta',
+    description:
+      'Suporte em impressão 3D que prende no quebra-sol do carro e deixa os óculos sempre à mão. Consulte cores e disponibilidade.',
+    details: ['Prende no quebra-sol', 'Impressão 3D', 'Cores sob consulta'],
+    featured: false,
+  },
+  {
+    id: 'suporte-gpu',
+    slug: 'suporte-gpu',
+    name: 'Suporte de GPU',
+    category: 'Utilidades',
+    image: suporteGpu1,
+    images: [suporteGpu1, suporteGpu2],
+    eyebrow: 'Setup gamer',
+    priceLabel: 'Sob consulta',
+    description:
+      'Suporte em impressão 3D que apoia a placa de vídeo e evita que ela envergue dentro do gabinete. Disponível em verde ou vermelho. Consulte disponibilidade.',
+    details: ['Para placa de vídeo', 'Verde ou vermelho', 'Disponibilidade sob consulta'],
     featured: false,
   },
 ]

@@ -4,5 +4,5 @@ export const siteConfig = {
   instagramHandle: '@cottage3d',
   instagramUrl: 'https://www.instagram.com/cottage3d/',
 
-  whatsappNumber: '5586999248167',
+  whatsappNumber: '5586999267424',
 }

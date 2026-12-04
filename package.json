@@ -1,7 +1,7 @@
 {
   "name": "cottage3d-site",
   "private": true,
-  "version": "1.0.11",
+  "version": "1.0.12",
   "type": "module",
   "scripts": {
     "dev": "vite",

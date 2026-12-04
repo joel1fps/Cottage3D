@@ -1,6 +1,13 @@
-# Cottage 3D — v1.0.7
+# Cottage 3D
 
-Site em Vue 3 + JavaScript para a Cottage 3D.
+Site em Vue 3 + JavaScript para a Cottage 3D. Versão atual: **1.0.12** (ver `VERSAO-1.0.12.md`).
+
+## Regras fixas do site
+
+- **Aba do navegador:** mostra só `Cottage 3D`, em todas as páginas. Não acrescentar nome de página nem slogan. O texto vem de `siteConfig.name` (`src/config/site.js`), aplicado em `src/router/index.js`.
+- **Sem preço no site:** todo produto exibe "Sob consulta". Preço aparece só nas artes do Instagram.
+- **WhatsApp:** +55 86 9 9926-7424, definido em `src/config/site.js`.
+- **Página de erro:** `src/pages/NotFoundPage.vue` (dentro do site) e `public/404.html` (servida pela Vercel com status 404). Rota nova no `src/router/index.js` também precisa entrar nos `rewrites` do `vercel.json`.
 
 ## Rodar localmente
 

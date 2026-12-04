@@ -143,6 +143,7 @@ function closeMenus() {
             <RouterLink to="/catalogo?categoria=Colecionáveis" @click="closeMenus">Colecionáveis <span>→</span></RouterLink>
             <RouterLink to="/catalogo?categoria=Personalizados" @click="closeMenus">Personalizados <span>→</span></RouterLink>
             <RouterLink to="/catalogo?categoria=Chaveiros" @click="closeMenus">Chaveiros <span>→</span></RouterLink>
+            <RouterLink to="/catalogo?categoria=Natal" @click="closeMenus">Natal <span>→</span></RouterLink>
           </div>
 
           <div class="mega-column">

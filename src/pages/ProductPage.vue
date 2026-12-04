@@ -37,7 +37,6 @@ watch(product, (value) => {
   }
   quantity.value = 1
   selectedImage.value = value.images?.[0] || value.image
-  document.title = `${value.name} | Cottage 3D`
 }, { immediate: true })
 
 function addToQuote() {

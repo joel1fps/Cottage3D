@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0f0d" />
+  <meta name="robots" content="noindex" />
+  <title>Cottage 3D</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Michroma&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0d0f0d; --olive: #a4a588; --olive-soft: #c7c7ad; --text: #f7f5ef; --muted: #aaada7; --ink: #11130f; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
+    body { min-height: 100vh; display: flex; flex-direction: column; position: relative; overflow-x: hidden; }
+    .grid { position: fixed; inset: 0; opacity: .3; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 72px 72px; -webkit-mask-image: linear-gradient(to bottom, black, transparent 80%); mask-image: linear-gradient(to bottom, black, transparent 80%); }
+    .glow { position: fixed; width: 520px; height: 520px; border-radius: 50%; right: 7%; top: 8%; background: rgba(164,165,136,.12); filter: blur(90px); pointer-events: none; }
+    header { position: relative; width: min(1220px, calc(100vw - 40px)); margin: 0 auto; min-height: 76px; display: flex; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+    .brand img { width: 36px; height: 36px; }
+    .brand span { font-family: 'Michroma', sans-serif; font-size: 12px; letter-spacing: .22em; }
+    main { position: relative; flex: 1; display: grid; place-items: center; text-align: center; padding: 60px 20px 90px; }
+    .code { font-family: 'Michroma', sans-serif; color: var(--olive); font-size: clamp(64px, 12vw, 160px); line-height: 1; letter-spacing: -.04em; }
+    h1 { margin: 22px 0 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(32px, 5.4vw, 70px); line-height: 1.05; letter-spacing: -.04em; }
+    h1 em { font-style: normal; color: var(--olive); }
+    p { color: var(--muted); max-width: 560px; margin: 22px auto 0; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+    .button { min-height: 50px; padding: 0 22px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; border: 1px solid transparent; transition: transform .22s ease, background .22s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { background: var(--olive); color: var(--ink); }
+    .primary:hover { background: #b7b89a; }
+    .ghost { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.02); color: var(--text); }
+    .ghost:hover { background: rgba(255,255,255,.07); }
+    footer { position: relative; text-align: center; padding: 26px 20px 30px; color: #777d75; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="grid"></div><div class="glow"></div>
+  <header>
+    <a class="brand" href="/"><img src="/cottage3d-logo.png" alt="Cottage 3D" /><span>COTTAGE 3D</span></a>
+  </header>
+  <main>
+    <div>
+      <div class="code">404</div>
+      <h1>Essa página não ganhou <em>forma.</em></h1>
+      <p>O endereço pode ter mudado ou não existe mais. Volte para o início, explore o catálogo ou fale com a gente.</p>
+      <div class="actions">
+        <a class="button primary" href="/">← Voltar ao início</a>
+        <a class="button ghost" href="/catalogo">Ver catálogo</a>
+        <a class="button ghost" href="https://wa.me/5586999267424" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </main>
+  <footer>Cottage 3D · Teresina, Piauí</footer>
+</body>
+</html>
